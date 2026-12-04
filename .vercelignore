@@ -1,0 +1,6 @@
+src-tauri/target
+node_modules
+.planning
+.memory
+.taste-skill
+.git

@@ -8,3 +8,5 @@ src-tauri/target/
 .taste-skill/
 .DS_Store
 Thumbs.db
+
+.vercel
