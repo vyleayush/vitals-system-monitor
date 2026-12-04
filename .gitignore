@@ -1,0 +1,10 @@
+node_modules/
+dist/
+src-tauri/target/
+*.db
+*.db-shm
+*.db-wal
+.vercel/
+.taste-skill/
+.DS_Store
+Thumbs.db

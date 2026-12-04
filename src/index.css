@@ -1,0 +1,149 @@
+@import "tailwindcss";
+@import "glisse/styles.css";
+
+:root {
+  --bg: #09090b;
+  --surface: #111113;
+  --elevated: #19191c;
+  --text-primary: #f5f5f7;
+  --text-secondary: #a1a1aa;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --accent: #0a84ff;
+
+  --color-cpu: #0a84ff;
+  --color-gpu: #30d158;
+  --color-memory: #af52de;
+  --color-storage: #ff9f0a;
+  --color-network: #64d2ff;
+  --color-alert: #ff453a;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --glass-blur: 22px;
+  --glass-bg: rgba(25, 25, 28, 0.64);
+  --glass-edge: rgba(255, 255, 255, 0.16);
+}
+
+:root[data-theme="light"] {
+  --bg: #f4f4f6;
+  --surface: #ffffff;
+  --elevated: #ececf0;
+  --text-primary: #111113;
+  --text-secondary: #52525b;
+  --border-subtle: rgba(17, 17, 19, 0.08);
+  --border-strong: rgba(17, 17, 19, 0.14);
+  --accent: #007aff;
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-edge: rgba(255, 255, 255, 0.78);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+body.mini-window,
+body.mini-window #root {
+  background-color: transparent !important;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile press feedback for all interactive buttons */
+.vitals-press {
+  transition: transform 120ms var(--ease-out), opacity 140ms ease;
+}
+.vitals-press:active {
+  transform: scale(0.97);
+}
+
+/* Authentic Liquid Glass surface */
+.liquid-glass {
+  position: relative;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(175%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(175%);
+  border: 1px solid var(--border-subtle);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-edge),
+    0 8px 24px -8px rgba(0, 0, 0, 0.28);
+}
+
+.liquid-glass-refract::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  backdrop-filter: url(#liquid-glass-refract);
+  opacity: 0.28;
+}
+
+/* Reduced transparency & low-performance fallback */
+:root[data-reduced-transparency="true"] .liquid-glass,
+:root[data-low-perf="true"] .liquid-glass {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: var(--elevated) !important;
+  box-shadow: none !important;
+}
+
+:root[data-reduced-transparency="true"] .liquid-glass-refract::before,
+:root[data-low-perf="true"] .liquid-glass-refract::before {
+  display: none !important;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-glass {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: var(--elevated) !important;
+  }
+  .liquid-glass-refract::before {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vitals-press {
+    transition: opacity 150ms ease;
+  }
+  .vitals-press:active {
+    transform: none;
+  }
+}
+
+/* Clean custom scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(161, 161, 170, 0.22);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(161, 161, 170, 0.38);
+}
+
+/* uPlot overrides for compact crisp dark/light rendering */
+.uplot .u-legend {
+  display: none !important;
+}
